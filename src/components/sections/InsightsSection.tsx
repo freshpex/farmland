@@ -20,9 +20,18 @@ export default function InsightsSection() {
 
   const chartData = useMemo(() => {
     if (!items.length) {
+      // Deterministic placeholder data when no items exist
       return {
-        velocity: Array.from({ length: 7 }).map((_, day) => ({ day, quantity: Math.random() * 50 + 20 })),
-        supplierSpread: [{ name: "N/A", value: 100 }],
+        velocity: [
+          { day: 1, quantity: 45 },
+          { day: 2, quantity: 38 },
+          { day: 3, quantity: 52 },
+          { day: 4, quantity: 41 },
+          { day: 5, quantity: 56 },
+          { day: 6, quantity: 48 },
+          { day: 7, quantity: 50 },
+        ],
+        supplierSpread: [{ name: "N/A", value: 100, fill: "#34d399" }],
       };
     }
 

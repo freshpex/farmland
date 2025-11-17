@@ -14,14 +14,20 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Farmland Intelligence Studio",
+  title: "Farmland Inventory Manager",
   description:
-    "A cinematic dashboard for the Kitchen Raw Materials API — inventory that feels alive.",
+    "Manage your kitchen raw materials inventory with real-time tracking, low stock alerts, and supplier management.",
   metadataBase: new URL("https://farmland.example"),
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Farmland",
+  },
   openGraph: {
-    title: "Farmland • Kitchen Inventory Experience",
+    title: "Farmland Inventory Manager",
     description:
-      "A high-fidelity Next.js + FastAPI experience with live analytics, animations, and storytelling UI.",
+      "Track your kitchen raw materials, manage suppliers, and get alerts when stock runs low.",
     url: "https://farmland.example",
     siteName: "Farmland",
     images: [
@@ -29,14 +35,14 @@ export const metadata: Metadata = {
         url: "https://images.unsplash.com/photo-1471194402529-8e0f5a675de6?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
-        alt: "Farmland dashboard preview",
+        alt: "Farmland inventory dashboard",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Farmland Inventory Studio",
-    description: "Showcasing a refined CRUD experience for the Kitchen Raw Materials API.",
+    title: "Farmland Inventory Manager",
+    description: "Track your kitchen raw materials and manage suppliers effortlessly.",
   },
 };
 
@@ -47,6 +53,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="icon" href="/icon-192.png" />
+        <link rel="apple-touch-icon" href="/icon-192.png" />
+        <meta name="theme-color" content="#10b981" />
+      </head>
       <body
         className={`${display.variable} ${body.variable} bg-slate-950 text-slate-100 antialiased`}
       >
@@ -55,6 +66,17 @@ export default function RootLayout({
           <div className="noise-layer" />
         </div>
         <StoreProvider>{children}</StoreProvider>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                  navigator.serviceWorker.register('/sw.js');
+                });
+              }
+            `,
+          }}
+        />
       </body>
     </html>
   );

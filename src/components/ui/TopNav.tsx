@@ -11,7 +11,7 @@ const navLinks = [
 ];
 
 export default function TopNav() {
-  const gradientId = useMemo(() => Math.random().toString(36).slice(2, 8), []);
+  const gradientId = useMemo(() => "nav-gradient", []);
 
   return (
     <motion.nav

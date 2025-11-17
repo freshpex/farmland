@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Filter, PlusCircle, RefreshCcw, Search, Sparkles } from "lucide-react";
 import MaterialCard from "@/components/inventory/MaterialCard";
@@ -83,10 +83,10 @@ export default function InventorySection() {
     <section id="inventory" className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 lg:px-0">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Experience layer</p>
-          <h2 className="mt-2 font-display text-3xl text-white">Inventory Control Board</h2>
+          <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Materials</p>
+          <h2 className="mt-2 font-display text-3xl text-white">Your Inventory</h2>
           <p className="mt-2 max-w-2xl text-slate-400">
-            Manage materials with real-time state synced from FastAPI. Redux Toolkit handles caching, optimistic UI, and all CRUD flows.
+            Track all your kitchen raw materials, update quantities, manage suppliers, and get notified when stock runs low.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -94,13 +94,13 @@ export default function InventorySection() {
             onClick={() => dispatch(fetchRawMaterials(filters))}
             className="rounded-2xl border border-white/10 px-6 py-3 text-sm text-slate-200 hover:border-white/30"
           >
-            <RefreshCcw className="mr-2 inline h-4 w-4" /> Sync now
+            <RefreshCcw className="mr-2 inline h-4 w-4" /> Refresh
           </button>
           <button
             onClick={() => dispatch(toggleCreateModal(true))}
             className="rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-500 px-6 py-3 text-sm font-semibold text-slate-900"
           >
-            <PlusCircle className="mr-2 inline h-4 w-4" /> New material
+            <PlusCircle className="mr-2 inline h-4 w-4" /> Add Item
           </button>
         </div>
       </div>
@@ -175,10 +175,10 @@ export default function InventorySection() {
 
       <Dialog.Root open={createModalOpen} onOpenChange={(open) => dispatch(toggleCreateModal(open))}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-black/60 backdrop-blur" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 w-[90vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-[32px] border border-white/10 bg-slate-950/90 p-8 shadow-2xl">
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[90vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto rounded-[32px] border border-white/10 bg-slate-950/90 p-6 sm:p-8 shadow-2xl">
             <Dialog.Title className="font-display text-2xl">Create material</Dialog.Title>
-            <p className="mb-6 text-sm text-slate-400">Fields map 1:1 with the FastAPI schema.</p>
+            <p className="mb-6 text-sm text-slate-400">Fill in the details for your new material.</p>
             <MaterialForm mode="create" onSubmit={handleCreate} />
           </Dialog.Content>
         </Dialog.Portal>
@@ -186,8 +186,8 @@ export default function InventorySection() {
 
       <Dialog.Root open={editModalOpen} onOpenChange={(open) => dispatch(toggleEditModal(open))}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-black/60 backdrop-blur" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 w-[90vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-[32px] border border-white/10 bg-slate-950/90 p-8 shadow-2xl">
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[90vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto rounded-[32px] border border-white/10 bg-slate-950/90 p-6 sm:p-8 shadow-2xl">
             <Dialog.Title className="font-display text-2xl">Edit material</Dialog.Title>
             <p className="mb-6 text-sm text-slate-400">Update quantities, supplier or pricing.</p>
             <MaterialForm mode="edit" defaultValues={selected} onSubmit={handleUpdate} />

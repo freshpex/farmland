@@ -16,7 +16,7 @@ export const formatDate = (value?: string | null) => {
   if (!value) return "--";
   try {
     return format(new Date(value), "MMM d, yyyy");
-  } catch (error) {
+  } catch {
     return value;
   }
 };

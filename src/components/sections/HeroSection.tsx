@@ -52,34 +52,36 @@ export default function HeroSection() {
           <div className="max-w-2xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1 text-xs uppercase tracking-[0.2em] text-emerald-200/90">
               <Sparkles className="h-4 w-4 text-emerald-200" />
-              Farmland Control Studio
+              Farmland Inventory
             </div>
             <h1 className="font-display text-4xl leading-tight tracking-tight text-white sm:text-5xl lg:text-[58px]">
-              Portfolio-grade dashboard for the Kitchen Raw Materials API.
+              Manage your kitchen raw materials with ease.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-slate-300">
-              Built with Next.js 14, Redux Toolkit, and FastAPI — this experience turns CRUD into theatre with
-              cinematic gradients, living data, and delightful micro-interactions.
+              Track ingredients, monitor stock levels, manage suppliers, and get alerts when you&apos;re running low. 
+              Everything you need to keep your kitchen stocked and organized.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <motion.button
+              <motion.a
+                href="#inventory"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-500 px-8 py-3 text-base font-semibold text-slate-950"
               >
                 <span className="relative z-10 flex items-center gap-3">
-                  Launch Inventory Console
+                  View Inventory
                   <Zap className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
                 <span className="absolute inset-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-20" />
-              </motion.button>
-              <motion.button
+              </motion.a>
+              <motion.a
+                href="#insights"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="rounded-2xl border border-white/15 px-8 py-3 text-base font-semibold text-white/80 backdrop-blur-xl"
               >
-                Browse Experience Map
-              </motion.button>
+                View Analytics
+              </motion.a>
             </div>
           </div>
           <motion.div
@@ -99,10 +101,10 @@ export default function HeroSection() {
             <div className="rounded-3xl border border-white/5 bg-gradient-to-br from-slate-900/60 to-slate-900/20 p-5">
               <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-slate-400">
                 <Database className="h-4 w-4 text-cyan-300" />
-                API Status
+                Connection
               </div>
               <p className="mt-3 text-2xl font-semibold capitalize text-white">{status}</p>
-              <p className="text-xs text-slate-400">Synced {formatDate(lastSynced)}</p>
+              <p className="text-xs text-slate-400">Last updated {formatDate(lastSynced)}</p>
             </div>
           </motion.div>
         </div>
@@ -111,22 +113,22 @@ export default function HeroSection() {
             {
               label: "Suppliers",
               value: metrics.suppliers || "—",
-              hint: "active partner channels",
+              hint: "tracked suppliers",
             },
             {
-              label: "Low stock alerts",
+              label: "Low stock",
               value: metrics.lowStock || 0,
-              hint: "auto-raised by Farmland",
+              hint: "items need restocking",
             },
             {
-              label: "Portfolio spend",
+              label: "Total value",
               value: metrics.totalCost ? `$${(metrics.totalCost / 1000).toFixed(1)}k` : "—",
-              hint: "cost of active materials",
+              hint: "inventory worth",
             },
             {
-              label: "Sync window",
-              value: "sub-second",
-              hint: "Redux Toolkit + FastAPI",
+              label: "Updates",
+              value: "Real-time",
+              hint: "instant sync",
             },
           ].map((metric) => (
             <motion.div
