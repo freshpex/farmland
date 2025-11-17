@@ -19,7 +19,7 @@ export default function MaterialCard({ material, spotlight, onEdit, onDelete }: 
     <motion.div
       layout
       whileHover={{ y: -4, scale: 1.005 }}
-  className={`group relative overflow-hidden rounded-[32px] border border-white/5 bg-white/3 p-6 transition-all ${
+  className={`group relative overflow-hidden rounded-[32px] border border-white/5 bg-white/10 p-6 transition-all ${
         spotlight ? "ring-2 ring-emerald-400/60" : ""
       }`}
     >

@@ -132,7 +132,7 @@ export default function HeroSection() {
             <motion.div
               key={metric.label}
               whileHover={{ y: -4 }}
-              className="rounded-3xl border border-white/5 bg-white/3 p-4 text-sm text-slate-300"
+              className="rounded-3xl border border-white/5 bg-white/10 p-4 text-sm text-slate-300"
             >
               <p className="text-xs uppercase tracking-[0.35em] text-slate-500">{metric.label}</p>
               <p className="mt-2 text-3xl font-semibold text-white">{metric.value}</p>

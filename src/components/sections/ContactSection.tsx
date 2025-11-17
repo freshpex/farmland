@@ -5,7 +5,7 @@ import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 
 export default function ContactSection() {
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 text-center lg:px-0">
+  <section id="contact" className="mx-auto w-full max-w-5xl px-6 text-center lg:px-0">
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}

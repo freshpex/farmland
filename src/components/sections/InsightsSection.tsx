@@ -40,13 +40,13 @@ export default function InsightsSection() {
   }, [items]);
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 lg:flex-row lg:gap-10 lg:px-0">
+  <section id="insights" className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 lg:flex-row lg:gap-10 lg:px-0">
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="flex-1 rounded-[32px] border border-white/5 bg-white/3 p-6"
+  className="flex-1 rounded-[32px] border border-white/5 bg-white/10 p-6"
       >
         <div className="flex items-center justify-between">
           <div>
@@ -125,7 +125,7 @@ export default function InsightsSection() {
         </div>
         <div className="mt-6 grid gap-3 text-sm text-slate-300">
           {chartData.supplierSpread.slice(0, 4).map((entry) => (
-            <div key={entry.name} className="flex items-center justify-between rounded-2xl border border-white/5 bg-white/2 p-3">
+            <div key={entry.name} className="flex items-center justify-between rounded-2xl border border-white/5 bg-white/10 p-3">
               <span>{entry.name}</span>
               <span className="text-white">{Math.round(entry.value)} units</span>
             </div>

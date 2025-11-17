@@ -13,21 +13,20 @@ import {
   deleteRawMaterial,
   fetchRawMaterials,
   setFilters,
-  setSpotlight,
   updateRawMaterial,
 } from "@/store/slices/rawMaterialsSlice";
 import { toggleCreateModal, toggleEditModal } from "@/store/slices/uiSlice";
 
-const statuses: Array<{ label: string; value: RawMaterialFilters["status"]; accent: string }> = [
-  { label: "All", value: "all", accent: "from-slate-800/40 to-slate-900/30" },
-  { label: "Active", value: "active", accent: "from-emerald-500/30 to-emerald-900/20" },
-  { label: "Depleted", value: "depleted", accent: "from-amber-500/30 to-amber-900/20" },
-  { label: "Discontinued", value: "discontinued", accent: "from-rose-500/30 to-rose-900/20" },
+const statuses: Array<{ label: string; value: RawMaterialFilters["status"] }> = [
+  { label: "All", value: "all" },
+  { label: "Active", value: "active" },
+  { label: "Depleted", value: "depleted" },
+  { label: "Discontinued", value: "discontinued" },
 ];
 
 export default function InventorySection() {
   const dispatch = useAppDispatch();
-  const { items, filters, status, spotlightId } = useAppSelector((state) => state.rawMaterials);
+  const { items, filters, spotlightId } = useAppSelector((state) => state.rawMaterials);
   const { createModalOpen, editModalOpen } = useAppSelector((state) => state.ui);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<RawMaterial | null>(null);
@@ -64,7 +63,6 @@ export default function InventorySection() {
     await dispatch(createRawMaterial(payload)).unwrap();
     dispatch(fetchRawMaterials(filters));
     dispatch(toggleCreateModal(false));
-    dispatch(setSpotlight(null));
   };
 
   const handleUpdate = async (payload: RawMaterialPayload) => {

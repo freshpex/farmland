@@ -28,8 +28,8 @@ const features = [
 
 export default function ShowcaseSection() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 lg:px-0">
-      <div className="rounded-[32px] border border-white/5 bg-white/3 p-8">
+  <section id="showcase" className="mx-auto w-full max-w-6xl px-6 lg:px-0">
+  <div className="rounded-[32px] border border-white/5 bg-white/10 p-8">
         <div className="flex flex-col gap-4 text-center">
           <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Narrative layer</p>
           <h3 className="font-display text-3xl text-white">Why teams love Farmland</h3>
